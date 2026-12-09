@@ -65,7 +65,9 @@ button.primary{background:var(--accent);color:var(--accent-ink);border-color:var
 </style>
 <div class="draft" id="draftBar" hidden>
   <p id="draftTxt"></p>
-  <button type="button" class="primary" id="dlJson">Tải file lich.json</button>
+  <button type="button" class="primary" id="pub">Công bố lịch</button>
+  <button type="button" id="dlJson">Tải file lich.json</button>
+  <button type="button" id="forgetCode" hidden>Quên mã trên máy này</button>
   <button type="button" id="dropDraft">Bỏ bản nháp</button>
 </div>
 
@@ -148,6 +150,15 @@ dialog h2{margin:0;font-size:18px}
       <button type="button" id="fCancel">Hủy</button>
       <button type="submit" class="primary" id="fSave">Lưu</button>
     </div>
+  </form>
+</dialog>
+<dialog id="codeDlg">
+  <form id="codeFrm">
+    <h2>Nhập mã nhập lịch</h2>
+    <p style="margin:0;font-size:14px;color:var(--muted)">Mã do người quản lý trang cấp. Mã chỉ lưu trên máy này và chỉ gửi tới GitHub khi bạn công bố lịch.</p>
+    <div class="f"><label for="codeIn">Mã nhập lịch</label><input type="password" id="codeIn" autocomplete="off" required></div>
+    <p class="err" id="codeErr"></p>
+    <div class="btns"><button type="button" id="codeCancel">Hủy</button><button type="submit" class="primary">Lưu mã và công bố</button></div>
   </form>
 </dialog>
 
@@ -370,15 +381,60 @@ function draftRead(){try{var t=localStorage.getItem(KEY);return t?clean(JSON.par
 function showDraft(){
   $("draftBar").hidden=!canWrite;$("draftBar").style.display=canWrite?"flex":"none";
   $("editToggle").textContent=canWrite?"Thoát nhập lịch":"Nhập lịch";
-  $("draftTxt").textContent=dirty?"Bạn có thay đổi chưa công bố, mới lưu trên máy này. Tải file lich.json rồi đưa lên GitHub (thay file cũ trong thư mục lich) để mọi người thấy.":"Đang ở chế độ nhập lịch. Thay đổi chỉ lưu trên máy này cho đến khi bạn tải file lich.json và đưa lên GitHub.";
-  $("dropDraft").hidden=!dirty;
+  $("draftTxt").textContent=dirty?"Bạn có thay đổi chưa công bố, mới lưu trên máy này. Bấm Công bố lịch để mọi người thấy.":"Đang ở chế độ nhập lịch. Thay đổi chỉ lưu trên máy này cho đến khi bạn bấm Công bố lịch.";
+  $("dropDraft").hidden=!dirty;$("forgetCode").hidden=!codeGet();
 }
 $("editToggle").addEventListener("click",function(){canWrite=!canWrite;showDraft();render()});
 $("dlJson").addEventListener("click",function(){
   var out=items.slice().sort(function(a,b){return a.tu<b.tu?-1:a.tu>b.tu?1:0});
   download(new Blob([JSON.stringify(out,null,1)],{type:"application/json"}),"lich.json");
-  status("Đã tải file lich.json. Đưa file này lên GitHub, thay file cũ trong thư mục lich.");
+  status("Đã tải file lich.json. Đưa file này lên kho GitHub để thay file cũ.");
 });
+// Công bố thẳng lên GitHub bằng mã nhập lịch (mã truy cập GitHub chỉ có quyền với kho này)
+var CODEKEY="lich-vp-ma", forceOver=false;
+function codeGet(){try{return localStorage.getItem(CODEKEY)||""}catch(e){return ""}}
+function repoInfo(){var h=location.hostname,m=/^([^.]+)\.github\.io$/.exec(h);if(!m)return null;var dir=location.pathname.replace(/[^/]*$/,"").replace(/^\/+/,"");return {api:"https://api.github.com/repos/"+m[1]+"/"+h+"/contents/"+dir+"lich.json"}}
+function b64(str){var bytes=new TextEncoder().encode(str),bin="";for(var i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);return btoa(bin)}
+function unb64(t){var bin=atob(String(t||"").replace(/\s/g,"")),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
+function sameList(a,b){var k=function(l){return JSON.stringify(l.slice().sort(function(x,y){return x.id<y.id?-1:x.id>y.id?1:0}))};return k(a)===k(b)}
+function gh(url,code,opt){opt=opt||{};opt.headers={"Authorization":"Bearer "+code,"Accept":"application/vnd.github+json"};if(opt.body)opt.headers["Content-Type"]="application/json";return fetch(url,opt)}
+function publish(){
+  var info=repoInfo(),code=codeGet(),btn=$("pub");
+  if(!info){status("Trang này không chạy trên GitHub Pages nên không công bố trực tiếp được. Hãy dùng nút Tải file lich.json.",true);return}
+  if(!code){$("codeIn").value="";$("codeErr").textContent="";$("codeDlg").showModal();return}
+  btn.disabled=true;btn.textContent="Đang công bố…";
+  var out=items.slice().sort(function(a,b){return a.tu<b.tu?-1:a.tu>b.tu?1:0});
+  gh(info.api+"?t="+Date.now(),code).then(function(r){
+    if(r.status===401)throw {k:"code"};
+    if(r.status===404)return null;
+    if(!r.ok)throw {k:"perm"};
+    return r.json();
+  }).then(function(cur){
+    if(cur&&!forceOver){var remote;try{remote=clean(JSON.parse(unb64(cur.content)))}catch(e){remote=null}
+      if(remote&&!sameList(remote,published))throw {k:"changed"}}
+    var body={message:"Cập nhật lịch công tác",content:b64(JSON.stringify(out,null,1))};if(cur&&cur.sha)body.sha=cur.sha;
+    return gh(info.api,code,{method:"PUT",body:JSON.stringify(body)});
+  }).then(function(r){
+    if(r.status===401)throw {k:"code"};
+    if(r.status===409||r.status===422)throw {k:"busy"};
+    if(!r.ok)throw {k:"perm"};
+    forceOver=false;published=out.slice();dirty=false;try{localStorage.removeItem(KEY)}catch(e){}
+    showDraft();status("Đã công bố lịch. Mọi người sẽ thấy lịch mới sau khoảng 1 đến 2 phút.");
+  }).catch(function(e){
+    var k=e&&e.k;
+    if(k==="code"){try{localStorage.removeItem(CODEKEY)}catch(x){}showDraft();status("Mã nhập lịch không đúng hoặc đã hết hạn. Bấm Công bố lịch để nhập lại mã.",true)}
+    else if(k==="perm")status("Mã nhập lịch không có quyền ghi vào kho này. Hãy xin lại mã từ người quản lý trang.",true);
+    else if(k==="changed"){forceOver=true;status("Lịch trên mạng đã được máy khác cập nhật sau khi bạn mở trang. Bấm Công bố lịch lần nữa nếu vẫn muốn ghi đè, hoặc bấm Bỏ bản nháp và tải lại trang để lấy bản mới.",true)}
+    else if(k==="busy")status("GitHub đang bận cập nhật. Chờ vài giây rồi bấm Công bố lịch lại.",true);
+    else status("Không kết nối được GitHub. Kiểm tra mạng rồi thử lại.",true);
+  }).then(function(){btn.disabled=false;btn.textContent="Công bố lịch"});
+}
+$("pub").addEventListener("click",publish);
+$("codeFrm").addEventListener("submit",function(ev){ev.preventDefault();var v=$("codeIn").value.trim();if(!v){$("codeErr").textContent="Hãy nhập mã.";return}
+  try{localStorage.setItem(CODEKEY,v)}catch(e){$("codeErr").textContent="Trình duyệt không cho lưu mã trên máy này.";return}
+  $("codeIn").value="";$("codeDlg").close();showDraft();publish()});
+$("codeCancel").addEventListener("click",function(){$("codeDlg").close()});
+$("forgetCode").addEventListener("click",function(){try{localStorage.removeItem(CODEKEY)}catch(e){}showDraft();status("Đã xóa mã nhập lịch khỏi máy này.")});
 var dropAsk=false;
 $("dropDraft").addEventListener("click",function(){
   if(!dropAsk){dropAsk=true;this.textContent="Bấm lần nữa để bỏ";return}
