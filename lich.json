@@ -70,53 +70,83 @@
   "dd": "Hội trường thôn Gia Đẳng"
  },
  {
-  "buoi": "chieu",
-  "dd": "Phòng họp Ban Thường vụ",
-  "den": "2026-12-14",
-  "gio": "14h:00",
   "id": "lan-1412-c",
+  "tu": "2026-12-14",
+  "den": "2026-12-14",
+  "buoi": "chieu",
+  "gio": "14h:00",
   "nd": "Họp BTV Đảng ủy xã",
   "ng": "Đ/c Trần Thị Thúy Lan, Chánh Văn phòng",
-  "tu": "2026-12-14"
+  "dd": "Phòng họp Ban Thường vụ"
  },
  {
+  "id": "56b4b8cd-3b7d-4d45-8d0c-90eb14049fa0",
+  "tu": "2026-12-14",
+  "den": "2026-12-14",
+  "buoi": "chieu",
+  "gio": "14h:00",
+  "nd": "Họp BTV Đảng ủy xã",
+  "ng": "Đ/c Lê Thanh Sơn, Phó Chánh Văn phòng",
+  "dd": "Phòng họp Ban Thường vụ"
+ },
+ {
+  "id": "ae837c50-9710-46e5-a45c-9b8cfde1202a",
+  "tu": "2026-12-14",
+  "den": "2026-12-14",
   "buoi": "sang",
-  "dd": "Hội trường Đảng ủy xã",
-  "den": "2026-12-16",
   "gio": "8h:00",
+  "nd": "Tiếp Công dân định kỳ",
+  "ng": "Đ/c Nguyễn Đức Ký, Phó Chánh Văn phòng",
+  "dd": "Phòng tiếp dân Đảng ủy"
+ },
+ {
   "id": "lan-1612-s",
+  "tu": "2026-12-16",
+  "den": "2026-12-16",
+  "buoi": "sang",
+  "gio": "8h:00",
   "nd": "Họp Đảng ủy xã",
   "ng": "Đ/c Trần Thị Thúy Lan, Chánh Văn phòng",
-  "tu": "2026-12-16"
+  "dd": "Hội trường Đảng ủy xã"
  },
  {
-  "buoi": "chieu",
-  "dd": "Hội trường Đảng ủy xã",
-  "den": "2026-12-16",
-  "gio": "14h:00",
   "id": "lan-1612-c",
+  "tu": "2026-12-16",
+  "den": "2026-12-16",
+  "buoi": "chieu",
+  "gio": "14h:00",
   "nd": "Dự Hội nghị Tổng kết công tác Văn phòng cấp ủy (Trực tuyến)",
   "ng": "Đ/c Trần Thị Thúy Lan, Chánh Văn phòng",
-  "tu": "2026-12-16"
+  "dd": "Hội trường Đảng ủy xã"
  },
  {
+  "id": "85e7439e-5da9-4ec4-b005-ee8c975e8428",
+  "tu": "2026-12-16",
+  "den": "2026-12-16",
   "buoi": "sang",
-  "dd": "Theo Kế hoạch",
-  "den": "2026-12-18",
-  "gio": "7h:30",
+  "gio": "8h00",
+  "nd": "Họp Đảng ủy",
+  "ng": "Đ/c Nguyễn Đức Ký, Phó Chánh Văn phòng",
+  "dd": "Hội trường Đảng ủy"
+ },
+ {
   "id": "lan-1812-s1",
+  "tu": "2026-12-18",
+  "den": "2026-12-18",
+  "buoi": "sang",
+  "gio": "7h:30",
   "nd": "Viếng Nghĩa trang Liệt sĩ và Bia tưởng niệm trên địa bàn xã",
   "ng": "Đ/c Trần Thị Thúy Lan, Chánh Văn phòng",
-  "tu": "2026-12-18"
+  "dd": "Theo Kế hoạch"
  },
  {
-  "buoi": "sang",
-  "dd": "Hội trường UBND xã",
-  "den": "2026-12-18",
-  "gio": "8h:00",
   "id": "lan-1812-s2",
+  "tu": "2026-12-18",
+  "den": "2026-12-18",
+  "buoi": "sang",
+  "gio": "8h:00",
   "nd": "Họp HĐND xã",
   "ng": "Đ/c Trần Thị Thúy Lan, Chánh Văn phòng",
-  "tu": "2026-12-18"
+  "dd": "Hội trường UBND xã"
  }
 ]
