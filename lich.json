@@ -80,7 +80,27 @@
   "dd": "Phòng họp BTV"
  },
  {
-  "id": "9b924380-64c4-4923-83d6-63c45e76dcda",
+  "id": "bbf80431-7a28-43d8-8c97-7e5c44a91080",
+  "tu": "2026-12-23",
+  "den": "2026-12-23",
+  "buoi": "sang",
+  "gio": "14h:00",
+  "nd": "Dự Hội nghị tổng kết BCĐ 57 xã",
+  "ng": "Đ/c Trần Thị Thúy Lan, Chánh Văn phòng",
+  "dd": "Hội trường Đảng ủy xã"
+ },
+ {
+  "id": "eef87c7d-9fe2-4e87-b551-cbc587301932",
+  "tu": "2026-12-24",
+  "den": "2026-12-24",
+  "buoi": "chieu",
+  "gio": "14h:00",
+  "nd": "Dự tổng kết QP-AN xã năm 2026",
+  "ng": "Đ/c Nguyễn Đức Ký, Phó Chánh Văn phòng",
+  "dd": "Hội trường UBND xã"
+ },
+ {
+  "id": "55673d66-3bd7-449a-9dce-09acfe60164e",
   "tu": "2026-12-25",
   "den": "2026-12-25",
   "buoi": "chieu",
