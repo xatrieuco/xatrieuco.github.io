@@ -80,6 +80,16 @@
   "dd": "Phòng họp BTV"
  },
  {
+  "id": "a65fb6cd-1b02-4a58-859e-b9b6ddc188ca",
+  "tu": "2026-12-22",
+  "den": "2026-12-22",
+  "buoi": "chieu",
+  "gio": "",
+  "nd": "Dự họp tổng kết Ban Chỉ đạo 35",
+  "ng": "Đ/c Trần Thị Thúy Lan, Chánh Văn phòng",
+  "dd": "Hội trường Đảng ủy"
+ },
+ {
   "id": "bbf80431-7a28-43d8-8c97-7e5c44a91080",
   "tu": "2026-12-23",
   "den": "2026-12-23",
@@ -98,6 +108,26 @@
   "nd": "Dự tổng kết QP-AN xã năm 2026",
   "ng": "Đ/c Nguyễn Đức Ký, Phó Chánh Văn phòng",
   "dd": "Hội trường UBND xã"
+ },
+ {
+  "id": "f9ca9d66-5019-412c-a148-440419cbf866",
+  "tu": "2026-12-24",
+  "den": "2026-12-24",
+  "buoi": "sang",
+  "gio": "",
+  "nd": "Hội nghị Tổng kết phòng chống TN,LP,TC năm 2026, nhiệm vụ năm 2027",
+  "ng": "Đ/c Lan,Đ/c Nguyễn Đức Ký,",
+  "dd": "Hội trường Đảng ủy"
+ },
+ {
+  "id": "b4087ba0-7bf3-4001-a3c9-d6fc599335b5",
+  "tu": "2026-12-24",
+  "den": "2026-12-24",
+  "buoi": "chieu",
+  "gio": "15h:00",
+  "nd": "Dự tông kết Đảng bộ Trường TH và THCS Đoàn Khuê",
+  "ng": "Đ/c Lê Thanh Sơn, Phó Chánh Văn phòng",
+  "dd": "Trường TH và THCS  Đoàn Khuê"
  },
  {
   "id": "55673d66-3bd7-449a-9dce-09acfe60164e",
